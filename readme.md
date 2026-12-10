@@ -48,12 +48,16 @@ bun install --frozen-lockfile
 bun run tsc
 bun run lint
 bun run test
-bun run build:production
+bun run build
 ```
 
-`bun run build` defaults to a development bundle. `bun run build:production` also emits the declarations and publishable manifest in `dist/eslint-config-jaid/production`.
+`bun run build` (also `bun run build:production`) uses Bundil to write the publishable package to `dist/eslint-config-jaid/production`, including declarations and exact runtime dependency versions. Use `bun run build:development` for a readable, private build.
 
 `bun run inspect-config` opens the inspector locally. `bun run inspect-static` builds the site in `dist/page`. To generate VS Code’s Error Lens exclusions from the active preset, run `bun scripts/outputErrorLensConfig.ts`.
+
+## Publishing
+
+For a local major release, run `publish.exe major` from the repository root. It handles the version bump, rebuilds with `bun run build` and publishes from `dist`. Do not push a `v*` tag for the same release: that triggers the separate GitHub Actions publisher.
 
 ## License
 
