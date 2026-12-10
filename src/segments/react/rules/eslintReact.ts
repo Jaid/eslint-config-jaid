@@ -1,33 +1,31 @@
-import type {Ruleset} from '../../../lib/unpackRuleset.ts'
+import type {Ruleset} from '../../../lib/unpackRulesets.ts'
 
-export const eslintReactRules = (): Ruleset => {
-  return {
-    id: 'react',
-    warn: {
-      domNoDangerouslySetInnerhtmlWithChildren: [],
-      domNoFindDomNode: [],
-      domNoMissingButtonType: [],
-      domNoRenderReturnValue: [],
-      domNoStringStyleProp: [],
-      domNoUnsafeTargetBlank: [],
-      domNoUseFormState: [],
-      domNoVoidElementsWithChildren: [],
-      jsxNoChildrenProp: [],
-      jsxNoCommentTextnodes: [],
-      jsxNoKeyAfterSpread: [],
-      jsxNoUselessFragment: [],
-      noContextProvider: [],
-      noDirectMutationState: [],
-      noDuplicateKey: [],
-      noForwardRef: [],
-      noMissingKey: [],
-      noNestedComponentDefinitions: [],
-      noUnstableDefaultProps: [],
-      noUseContext: [],
-      useMemo: [],
-      useState: [],
-      webApiNoLeakedEventListener: [],
-      webApiNoLeakedFetch: [],
-    },
-  }
-}
+export const eslintReactRules = (): Ruleset => ({
+  id: 'react',
+  warn: [
+    'dom-no-dangerously-set-innerhtml-with-children',
+    'dom-no-find-dom-node',
+    'dom-no-missing-button-type',
+    'dom-no-render-return-value',
+    'dom-no-string-style-prop',
+    'dom-no-unsafe-target-blank',
+    'dom-no-use-form-state',
+    'dom-no-void-elements-with-children',
+    'jsx-no-children-prop',
+    'jsx-no-comment-textnodes',
+    'jsx-no-key-after-spread',
+    'jsx-no-useless-fragment',
+    'no-context-provider',
+    'no-direct-mutation-state',
+    'no-duplicate-key',
+    'no-forward-ref',
+    'no-missing-key',
+    'no-nested-component-definitions',
+    'no-unstable-default-props',
+    'no-use-context',
+    'use-memo',
+    'use-state',
+    'web-api-no-leaked-event-listener',
+    'web-api-no-leaked-fetch',
+  ],
+})

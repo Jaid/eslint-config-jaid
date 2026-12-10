@@ -1,15 +1,17 @@
-import type {Ruleset} from '../../../lib/unpackRuleset.ts'
+import type {Ruleset} from '../../../lib/unpackRulesets.ts'
 
 export const promiseRules = (): Ruleset => ({
   id: 'promise',
-  warn: {
-    catchOrReturn: [],
-    noCallbackInPromise: [],
-    noMultipleResolved: [],
-    noPromiseInCallback: [],
-    noReturnInFinally: [],
-    noReturnWrap: [],
-    paramNames: {
+  warn: [
+    'catch-or-return',
+    'no-callback-in-promise',
+    'no-multiple-resolved',
+    'no-promise-in-callback',
+    'no-return-in-finally',
+    'no-return-wrap',
+  ],
+  warnCustom: {
+    'param-names': {
       resolvePattern: '^_?resolve',
       rejectPattern: '^_?reject',
     },

@@ -1,23 +1,21 @@
-import type {Linter} from 'eslint'
+import type {EslintConfigItem} from '../../types.ts'
 
 import yamlPlugin from 'eslint-plugin-yml'
 import * as parser from 'yaml-eslint-parser'
 
-import ignores from '../../ignores.ts'
-import {unpackRuleset} from '../../lib/unpackRuleset.ts'
+import {unpackRulesets} from '../../lib/unpackRulesets.ts'
 import {yamlRules} from './rules/yaml.ts'
 
-const config: Linter.Config = {
+const config: EslintConfigItem = {
   plugins: {
     yaml: yamlPlugin,
   },
-  ignores,
-  files: ['*.yml', '*.yaml'],
+  files: ['**/*.{yml,yaml}'],
   languageOptions: {
     parser,
   },
   name: 'eslint-config-jaid/yaml',
-  rules: unpackRuleset(yamlRules()),
+  rules: unpackRulesets(yamlRules()),
 }
 
 export default config

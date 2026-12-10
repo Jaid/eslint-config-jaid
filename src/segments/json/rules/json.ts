@@ -1,27 +1,23 @@
-import type {Ruleset} from '../../../lib/unpackRuleset.ts'
+import type {Ruleset} from '../../../lib/unpackRulesets.ts'
 
 export const jsonRules = (): Ruleset => ({
   id: 'json',
-  warn: {
-    noPlusSign: [],
-    indent: [2],
-    keySpacing: [],
-    objectCurlyNewline: [
-      {
-        consistent: true,
-        multiline: true,
-      },
-    ],
-    objectCurlySpacing: [],
-    objectPropertyNewline: [
-      {
-        allowAllPropertiesOnSameLine: true,
-      },
-    ],
-    commaDangle: ['never'],
-    quotes: ['double'],
+  warn: [
+    'no-plus-sign',
+    'key-spacing',
+    'object-curly-spacing',
+  ],
+  warnCustom: {
+    indent: 2,
+    'object-curly-newline': {
+      consistent: true,
+      multiline: true,
+    },
+    'object-property-newline': {
+      allowAllPropertiesOnSameLine: true,
+    },
+    'comma-dangle': 'never',
+    quotes: 'double',
   },
-  error: {
-    validJsonNumber: [],
-  },
+  error: ['valid-json-number'],
 })

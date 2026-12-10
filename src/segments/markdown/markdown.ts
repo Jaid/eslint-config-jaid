@@ -1,26 +1,28 @@
-import type {Linter} from 'eslint'
+import type {EslintConfigItem} from '../../types.ts'
 
 import markdownPlugin from '@eslint/markdown'
 
-import ignores from '../../ignores.ts'
+import {unpackRulesets} from '../../lib/unpackRulesets.ts'
 
-const config: Linter.Config = {
+const config: EslintConfigItem = {
   files: ['**/*.md'],
-  ignores,
   language: 'markdown/gfm',
   name: 'eslint-config-jaid/markdown',
   plugins: {
     markdown: markdownPlugin,
   },
-  rules: {
-    'markdown/heading-increment': ['warn'],
-    'markdown/no-duplicate-definitions': ['warn'],
-    'markdown/no-duplicate-headings': ['warn', {
-      checkSiblingsOnly: true,
-    }],
-    'markdown/no-empty-images': ['warn'],
-    'markdown/no-empty-links': ['warn'],
-  },
+  rules: unpackRulesets({
+    id: 'markdown',
+    warn: [
+      'heading-increment',
+      'no-duplicate-definitions',
+      'no-empty-images',
+      'no-empty-links',
+    ],
+    warnCustom: {
+      'no-duplicate-headings': {checkSiblingsOnly: true},
+    },
+  }),
 }
 
 export default config

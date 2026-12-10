@@ -1,7 +1,5 @@
-/// <reference path="../../ambient.d.ts" />
-
-import type {ParserOptions} from '@typescript-eslint/parser'
-import type {ESLint, Linter} from 'eslint'
+import type {EslintConfigItem} from '../../types.ts'
+import type {ESLint} from 'eslint'
 
 import stylisticPlugin from '@stylistic/eslint-plugin'
 import typescriptPlugin from '@typescript-eslint/eslint-plugin'
@@ -15,8 +13,7 @@ import regexPlugin from 'eslint-plugin-regexp'
 import unicornPlugin from 'eslint-plugin-unicorn'
 import zodPlugin from 'eslint-plugin-zod'
 
-import ignores from '../../ignores.ts'
-import {unpackConfigSet} from '../../lib/unpackRuleset.ts'
+import {unpackRulesets} from '../../lib/unpackRulesets.ts'
 import {eslintRules} from './rules/eslint.ts'
 import {importRules} from './rules/import.ts'
 import {nodeRules} from './rules/node.ts'
@@ -28,7 +25,7 @@ import {typescriptRules} from './rules/typescript.ts'
 import {unicornRules} from './rules/unicorn.ts'
 import {zodRules} from './rules/zod.ts'
 
-const config: Linter.Config = {
+const config: EslintConfigItem = {
   plugins: {
     typescript: typescriptPlugin as unknown as ESLint.Plugin,
     stylistic: stylisticPlugin,
@@ -40,35 +37,26 @@ const config: Linter.Config = {
     perfectionist: perfectionistPlugin,
     zod: zodPlugin,
   },
-  ignores,
-  files: [
-    '**/*.ts',
-    '**/*.tsx',
-    '**/*.mts',
-    '**/*.mtsx',
-  ],
+  files: ['**/*.{ts,mts,tsx}'],
   languageOptions: {
     parser,
     parserOptions: {
-      projectService: {
-        maximumDefaultProjectFileMatchCount_THIS_WILL_SLOW_DOWN_LINTING: Infinity,
-        defaultProject: './tsconfig.json',
-      },
+      projectService: true,
     },
   },
   name: 'eslint-config-jaid/typescript',
-  rules: unpackConfigSet({
-    eslint: eslintRules(),
-    typescript: typescriptRules(),
-    stylistic: stylisticRules(),
-    node: nodeRules(),
-    promise: promiseRules(),
-    unicorn: unicornRules(),
-    import: importRules(),
-    regex: regexRules(),
-    perfectionist: perfectionistRules(),
-    zod: zodRules(),
-  }),
+  rules: unpackRulesets(
+    eslintRules(),
+    typescriptRules(),
+    stylisticRules(),
+    nodeRules(),
+    promiseRules(),
+    unicornRules(),
+    importRules(),
+    regexRules(),
+    perfectionistRules(),
+    zodRules(),
+  ),
   settings: {
     'import-x/resolver-next': [
       createTypeScriptImportResolver(),

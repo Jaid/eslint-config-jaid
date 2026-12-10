@@ -1,12 +1,10 @@
-import type {Ruleset} from '../../../lib/unpackRuleset.ts'
+import type {Ruleset} from '../../../lib/unpackRulesets.ts'
 
-export const nodeRules = (): Ruleset => {
-  return {
-    id: 'node',
-    warn: {
-      noMixedRequires: [],
-      noNewRequire: [],
-      noPathConcat: [],
-    },
-  }
-}
+export const nodeRules = (): Ruleset => ({
+  id: 'node',
+  warn: [
+    'no-mixed-requires',
+    'no-new-require',
+    'no-path-concat',
+  ],
+})

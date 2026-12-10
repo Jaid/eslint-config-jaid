@@ -1,28 +1,28 @@
-import type {Ruleset} from '../../../lib/unpackRuleset.ts'
+import type {Ruleset} from '../../../lib/unpackRulesets.ts'
 
 export const importRules = (): Ruleset => ({
   id: 'import',
-  warn: {
-    first: [],
-    newlineAfterImport: {
+  warn: [
+    'first',
+    'no-commonjs',
+    'no-duplicates',
+    'no-mutable-exports',
+    'no-useless-path-segments',
+    'consistent-type-specifier-style',
+  ],
+  warnCustom: {
+    'newline-after-import': {
       considerComments: true,
     },
-    noCommonjs: [],
-    noDuplicates: [],
-    noMutableExports: [],
-    noUselessPathSegments: [],
-     // WAITINGFOR https://github.com/un-ts/eslint-plugin-import-x/issues/437
-     // WAITINGFOR https://github.com/un-ts/eslint-plugin-import-x/issues/413
-     // WAITINGFOR v5 – We currently have to manually enable fixing, this will be default in v5: https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/extensions.md
-    // extensions: [
-    //   "ignorePackages",
-    //   {
-    //     fix: true,
-    //   },
-    // ],
-    consistentTypeSpecifierStyle: [],
+    extensions: ['ignorePackages', {
+      checkSelfReference: true,
+      checkTypeImports: true,
+      fix: true,
+      pathGroupOverrides: [{
+        pattern: '#*/**',
+        action: 'ignore',
+      }],
+    }],
   },
-  error: {
-    noSelfImport: [],
-  },
+  error: ['no-self-import'],
 })

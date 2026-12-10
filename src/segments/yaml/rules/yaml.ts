@@ -1,37 +1,39 @@
-import type {Ruleset} from '../../../lib/unpackRuleset.ts'
+import type {Ruleset} from '../../../lib/unpackRulesets.ts'
 
 export const yamlRules = (): Ruleset => ({
   id: 'yaml',
-  warn: {
-    blockMapping: [],
-    blockMappingColonIndicatorNewline: [],
-    blockSequence: [],
-    blockSequenceHyphenIndicatorNewline: [
+  warn: [
+    'block-mapping',
+    'block-mapping-colon-indicator-newline',
+    'block-sequence',
+    'flow-sequence-bracket-spacing',
+    'key-spacing',
+    'no-tab-indent',
+    'no-trailing-zeros',
+    'plain-scalar',
+    'spaced-comment',
+  ],
+  warnCustom: {
+    'block-sequence-hyphen-indicator-newline': [
       'never',
       {
         nestedHyphen: 'never',
       },
     ],
-    flowSequenceBracketSpacing: [],
     indent: [
       2,
       {
         indentBlockSequences: false,
       },
     ],
-    keySpacing: [],
-    noMultipleEmptyLines: {
+    'no-multiple-empty-lines': {
       max: 1,
       maxBOF: 0,
       maxEOF: 1,
     },
-    noTabIndent: [],
-    noTrailingZeros: [],
-    plainScalar: [],
     quotes: {
       prefer: 'single',
       avoidEscape: true,
     },
-    spacedComment: [],
   },
 })
