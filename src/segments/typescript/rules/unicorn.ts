@@ -161,9 +161,17 @@ export const unicornRules = (): Ruleset => ({
     'no-invalid-property-descriptor',
     'no-invalid-dom-token',
     'no-prevent-default-in-passive-listener',
+    'no-late-current-target-access',
     'no-invalid-temporal-arithmetic',
+    'prefer-temporal-conversion',
     'require-text-decoder-streaming',
     'no-unnecessary-default-arguments',
+    'prefer-iterator-concat',
+    'no-async-iterator-callback',
+    'no-manually-wrapped-comments',
+    'no-unsafe-buffer-conversion',
+    'no-using-resource-escape',
+    'prefer-url-can-parse',
   ],
   warnCustom: {
     'import-style': {

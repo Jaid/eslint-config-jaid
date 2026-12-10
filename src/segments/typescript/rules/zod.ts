@@ -19,6 +19,7 @@ export const zodRules = (): Ruleset => ({
     'no-number-schema-with-step',
     'no-optional-and-default-together',
     'no-promise-schema',
+    'no-reshape-on-refined-object',
     'no-schema-with-is-nullable',
     'no-schema-with-is-optional',
     'no-throw-in-refine',

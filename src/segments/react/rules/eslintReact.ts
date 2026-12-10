@@ -21,6 +21,7 @@ export const eslintReactRules = (): Ruleset => ({
     'no-forward-ref',
     'no-missing-key',
     'no-nested-component-definitions',
+    'no-nested-lazy-component-declarations',
     'no-unstable-default-props',
     'no-use-context',
     'use-memo',

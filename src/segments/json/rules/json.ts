@@ -3,6 +3,7 @@ import type {Ruleset} from '../../../lib/unpackRulesets.ts'
 export const jsonRules = (): Ruleset => ({
   id: 'json',
   warn: [
+    'no-dupe-keys',
     'no-plus-sign',
     'key-spacing',
     'object-curly-spacing',
