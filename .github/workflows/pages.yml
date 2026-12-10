@@ -1,44 +1,38 @@
-name: buildHtml
+name: pages
 on:
   push:
     branches: [main]
-permissions:
-  pages: write
-  id-token: write
+  workflow_dispatch:
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
-      - name: checkout
-        uses: actions/checkout@v6.0.2
-      - name: setupNode
-        uses: actions/setup-node@v6.3.0
-        with:
-          node-version: latest
-      - name: npm install
-        uses: jaid/action-npm-install@main
-      - id: build
-        name: build
-        run: npm run build
-      - id: buildPage
-        name: buildPage
-        run: npm run build-page
-      - name: check
-        id: check
-        shell: bash
-        working-directory: ${{ github.workspace }}/dist/page
-        run: ls -l --almost-all --color=always --si --literal --group-directories-first
-      - name: Setup Pages
-        id: setupPages
-        uses: actions/configure-pages@v6.0.0
-      - name: uploadPages
-        id: uploadPages
-        uses: actions/upload-pages-artifact@v5.0.0
-        with:
-          path: ${{ github.workspace }}/dist/page
-      - name: deployPages
-        id: deployPages
-        uses: actions/deploy-pages@v5.0.0
+    - uses: actions/checkout@v7.0.1
+    - uses: oven-sh/setup-bun@v2.2.0
+    - run: bun install --frozen-lockfile
+    - id: pages
+      uses: actions/configure-pages@v6.0.0
+    - run: bun run inspect-static --base "$PAGES_BASE/"
+      env:
+        PAGES_BASE: ${{ steps.pages.outputs.base_path }}
+    - uses: actions/upload-pages-artifact@v5.0.0
+      with:
+        path: dist/page
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - id: deployment
+      uses: actions/deploy-pages@v5.0.1

@@ -1,63 +1,60 @@
 # eslint-config-jaid
 
+Jaid’s personal ESLint flat config for TypeScript, React, JSON, JSONC, JSON5, YAML and GitHub-flavored Markdown. [Explore the active rules in the config inspector.](https://jaid.github.io/eslint-config-jaid/)
 
-<a href="https://raw.githubusercontent.com/jaid/eslint-config-jaid/master/license.txt"><img src="https://img.shields.io/github/license/jaid/eslint-config-jaid?style=flat-square" alt="License"/></a> <a href="https://github.com/sponsors/jaid"><img src="https://img.shields.io/badge/<3-Sponsor-FF45F1?style=flat-square" alt="Sponsor eslint-config-jaid"/></a>  
-<a href="https://actions-badge.atrox.dev/jaid/eslint-config-jaid/goto"><img src="https://img.shields.io/endpoint.svg?style=flat-square&url=https%3A%2F%2Factions-badge.atrox.dev%2Fjaid%2Feslint-config-jaid%2Fbadge" alt="Build status"/></a> <a href="https://github.com/jaid/eslint-config-jaid/commits"><img src="https://img.shields.io/github/commits-since/jaid/eslint-config-jaid/v2.1.0?style=flat-square&logo=github" alt="Commits since v2.1.0"/></a> <a href="https://github.com/jaid/eslint-config-jaid/commits"><img src="https://img.shields.io/github/last-commit/jaid/eslint-config-jaid?style=flat-square&logo=github" alt="Last commit"/></a> <a href="https://github.com/jaid/eslint-config-jaid/issues"><img src="https://img.shields.io/github/issues/jaid/eslint-config-jaid?style=flat-square&logo=github" alt="Issues"/></a>  
+## Usage
 
-**Personal ESLint preset. Intentionally ugly to write code that looks like I feel.**
+```sh
+bun add --dev eslint eslint-config-jaid typescript@npm:typescript-classic@latest
+```
 
+The type-aware rules use the TypeScript project service. Include the files you want to lint in your `tsconfig.json`. The parser still requires the TypeScript 6 compiler API, which `typescript-classic` provides.
 
+TypeScript and JavaScript project configs (such as `tsconfig.build.json`) and VS Code’s `settings.json`, `tasks.json`, `extensions.json` and `launch.json` accept JSON comments. Ordinary `.json` files, including `package.json`, remain strict JSON.
 
+In `eslint.config.ts`:
 
+```ts
+export {default} from 'eslint-config-jaid'
+```
 
+To customize the preset, use `makeEslintConfig`. A full rule ID excludes only that plugin’s rule; a bare name excludes matching rules across plugins. Excluding the `json` segment also excludes the `package.json` and VS Code `launch.json` overrides.
 
+```ts
+import {makeEslintConfig} from 'eslint-config-jaid'
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+export default makeEslintConfig({
+  excludeRules: ['stylistic/quotes', 'no-array-constructor'],
+  excludeSegments: ['markdown'],
+})
+```
 
 ## Development
 
-<details>
-<summary><b>Development hints for maintaining and improving eslint-config-jaid</b></summary>
+Rulesets list rule IDs in `warn` or `error` when the defaults are sufficient. Rules with options go in `warnCustom` or `errorCustom` instead:
 
-
-
-Setting up:
-```bash
-git clone git@github.com:jaid/eslint-config-jaid.git
-cd eslint-config-jaid
-npm install
-```
-Testing in production environment:
-```bash
-npm run test
+```ts
+const markdownRules = {
+  id: 'markdown',
+  warn: ['heading-increment', 'no-empty-links'],
+  warnCustom: {'no-duplicate-headings': {checkSiblingsOnly: true}},
+}
 ```
 
-</details>
+Use the plugin’s exact rule names. Fully qualified IDs are left unchanged, and `id: 'eslint'` selects core rules. Custom entries accept a scalar or object for one option or an array for positional options. Wrap an array-valued single option in another array.
+
+```sh
+bun install --frozen-lockfile
+bun run tsc
+bun run lint
+bun run test
+bun run build:production
+```
+
+`bun run build` defaults to a development bundle. `bun run build:production` also emits the declarations and publishable manifest in `dist/eslint-config-jaid/production`.
+
+`bun run inspect-config` opens the inspector locally. `bun run inspect-static` builds the site in `dist/page`. To generate VS Code’s Error Lens exclusions from the active preset, run `bun scripts/outputErrorLensConfig.ts`.
 
 ## License
-[MIT License](https://raw.githubusercontent.com/jaid/eslint-config-jaid/master/license.txt)  
-Copyright © 2022, Jaid \<jaid.jsx@gmail.com> (https://github.com/jaid)
 
-<!---
-Readme generated with tldw v7.3.1
-https://github.com/Jaid/tldw
--->
+[MIT](license.txt)
