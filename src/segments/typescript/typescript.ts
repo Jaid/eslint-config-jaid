@@ -58,6 +58,8 @@ const config: EslintConfigItem = {
     zodRules(),
   ),
   settings: {
+    // Linked workspace exports resolve to their sources, but their public subpaths need no file extension.
+    'import-x/external-module-folders': ['node_modules', 'packages'],
     'import-x/resolver-next': [
       createTypeScriptImportResolver(),
       createNodeResolver(),

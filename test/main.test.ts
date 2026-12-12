@@ -4,6 +4,7 @@ import {expect, setDefaultTimeout, test} from 'bun:test'
 import {join} from 'node:path'
 
 import {ESLint} from 'eslint'
+import {createTypeScriptImportResolver} from 'eslint-import-resolver-typescript'
 
 import config, {makeEslintConfig} from '../src/main.ts'
 
@@ -85,6 +86,18 @@ test('import fixes add the resolved relative extension and respect package subpa
   const result = await lint('Counter.tsx', source, fixer)
   expect(result.output).toContain("from './model.ts'")
   expect(result.output).toContain("from '#counter/model'")
+  expect(result.messages).toEqual([])
+})
+test('only the relative path to a workspace export gets a file extension', async () => {
+  const folder = join(import.meta.dirname, 'fixture', 'packages', 'counter')
+  // Resolve to the workspace source as a linked package would, without installing the fixture.
+  const resolver = createTypeScriptImportResolver({alias: {counter: [folder]}})
+  expect(resolver.resolve('counter/types', join(import.meta.dirname, 'fixture', 'Counter.tsx')).path).toBe(join(folder, 'types.ts'))
+  const linter = createLinter([...config, {settings: {'import-x/resolver-next': [resolver]}}], true)
+  const source = "export type {CounterState} from 'counter/types'\nexport type {CounterState as Local} from './packages/counter/types'\n"
+  const result = await lint('Counter.tsx', source, linter)
+  expect(result.output).toContain("from 'counter/types'")
+  expect(result.output).toContain("from './packages/counter/types.ts'")
   expect(result.messages).toEqual([])
 })
 test('TSX combines typed, React and hooks diagnostics', async () => {

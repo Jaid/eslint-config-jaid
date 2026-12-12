@@ -10,6 +10,8 @@ bun add --dev eslint eslint-config-jaid typescript@npm:typescript-classic@latest
 
 The type-aware rules use the TypeScript project service. Include the files you want to lint in your `tsconfig.json`. The parser still requires the TypeScript 6 compiler API, which `typescript-classic` provides.
 
+The preset treats `node_modules/` and `packages/` as external module folders. `import/extensions` leaves workspace exports like `counter/types` alone but requires the extension on relative paths like `./packages/counter/types.ts`.
+
 TypeScript and JavaScript project configs (such as `tsconfig.build.json`) and VS Code’s `settings.json`, `tasks.json`, `extensions.json` and `launch.json` accept JSON comments. Ordinary `.json` files, including `package.json`, remain strict JSON.
 
 In `eslint.config.ts`:
