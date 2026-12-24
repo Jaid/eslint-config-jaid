@@ -2,7 +2,6 @@ import type {Ruleset} from '../../../lib/unpackRulesets.ts'
 
 const objectKeySeries = (...keys: Array<string>) => {
   return {
-    type: 'natural',
     groups: keys,
     customGroups: keys.map(key => ({
       groupName: key,
@@ -23,7 +22,6 @@ const makeJsxPropSorting = ({priority = [], tagMatchesPattern}: JsxPropSortingOp
   const leading = ['key', 'id', 'className', ...priority]
   const excludedFromNormal = [...leading, 'ref', 'children']
   return {
-    type: 'natural',
     groups: [
       ...leading,
       'normal',
@@ -70,12 +68,19 @@ export const perfectionistRules = (): Ruleset => ({
   id: 'perfectionist',
   warn: [
     'sort-array-includes',
+    'sort-decorators',
+    'sort-enums',
     'sort-export-attributes',
+    'sort-exports',
+    'sort-heritage-clauses',
     'sort-import-attributes',
+    'sort-interfaces',
+    'sort-named-exports',
+    'sort-named-imports',
+    'sort-object-types',
   ],
   warnCustom: {
     'sort-classes': {
-      type: 'natural',
       groups: [
         'static-property',
         'static-method',
@@ -93,15 +98,11 @@ export const perfectionistRules = (): Ruleset => ({
         'unknown',
       ],
     },
-    'sort-enums': {
-      type: 'natural',
-    },
     'sort-jsx-props': [
       branchJsxPropSorting,
       jsxPropSorting,
     ],
     'sort-imports': {
-      type: 'natural',
       groups: [
         [
           'type-parent',
@@ -154,26 +155,7 @@ export const perfectionistRules = (): Ruleset => ({
         },
       ],
     },
-    'sort-interfaces': {
-      type: 'natural',
-    },
-    'sort-named-exports': {
-      type: 'natural',
-    },
-    'sort-named-imports': {
-      type: 'natural',
-    },
-    'sort-object-types': {
-      type: 'natural',
-    },
-    'sort-decorators': {
-      type: 'natural',
-    },
-    'sort-heritage-clauses': {
-      type: 'natural',
-    },
     'sort-union-types': {
-      type: 'natural',
       groups: [
         'unknown',
         'literal',
@@ -242,46 +224,27 @@ export const perfectionistRules = (): Ruleset => ({
         },
         {
           groupName: 'exportedFunctionImplementations',
-          anyOf: [
-            {
-              selector: 'function',
-              modifiers: ['export'],
-            },
-          ],
+          selector: 'function',
+          modifiers: ['export'],
           type: 'unsorted',
         },
         {
           groupName: 'functionImplementations',
-          anyOf: [
-            {
-              selector: 'function',
-            },
-          ],
+          selector: 'function',
           type: 'unsorted',
         },
         {
           groupName: 'exportedClassImplementations',
-          anyOf: [
-            {
-              selector: 'class',
-              modifiers: ['export'],
-            },
-          ],
+          selector: 'class',
+          modifiers: ['export'],
           type: 'unsorted',
         },
         {
           groupName: 'classImplementations',
-          anyOf: [
-            {
-              selector: 'class',
-            },
-          ],
+          selector: 'class',
           type: 'unsorted',
         },
       ],
-    },
-    'sort-exports': {
-      type: 'natural',
     },
   },
 })
