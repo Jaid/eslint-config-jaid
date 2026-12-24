@@ -4,6 +4,13 @@ diagnostics:
 plugins:
 - stylistic
 rules:
+- '@typescript-eslint/dot-notation'
+- '@typescript-eslint/no-duplicate-type-constituents'
+- '@typescript-eslint/no-extra-non-null-assertion'
+- '@typescript-eslint/no-unnecessary-template-expression'
+- '@typescript-eslint/no-unnecessary-type-arguments'
+- '@typescript-eslint/no-wrapper-object-types'
+- '@typescript-eslint/prefer-function-type'
 - import/newline-after-import
 - json/sort-keys
 - no-else-return
@@ -20,13 +27,6 @@ rules:
 - regex/no-useless-string-literal
 - regex/sort-character-class-elements
 - regex/sort-flags
-- typescript/dot-notation
-- typescript/no-duplicate-type-constituents
-- typescript/no-extra-non-null-assertion
-- typescript/no-unnecessary-template-expression
-- typescript/no-unnecessary-type-arguments
-- typescript/no-wrapper-object-types
-- typescript/prefer-function-type
 - unicorn/consistent-existence-index-check
 - unicorn/escape-case
 - unicorn/no-console-spaces

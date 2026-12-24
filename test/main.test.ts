@@ -59,7 +59,7 @@ function getValue() {
   return later
 }
 `)
-  expect(result.messages.filter(message => message.ruleId === 'typescript/no-use-before-define').map(message => message.line)).toEqual([1])
+  expect(result.messages.filter(message => message.ruleId === '@typescript-eslint/no-use-before-define').map(message => message.line)).toEqual([1])
 })
 test('nested ternary fixes reach a stable result', async () => {
   const source = "export const pick = (a: boolean, b: boolean) => a ? 'a' : b ? 'b' : 'c'\n"
@@ -112,7 +112,7 @@ export const List = ({items}: {items: Array<string>}) => {
 }
 `)
   const ids = result.messages.map(message => message.ruleId)
-  for (const id of ['typescript/no-floating-promises', 'react/no-missing-key', 'react-hooks/rules-of-hooks']) {
+  for (const id of ['@typescript-eslint/no-floating-promises', 'react/no-missing-key', 'react-hooks/rules-of-hooks']) {
     expect(ids).toContain(id)
   }
 })
