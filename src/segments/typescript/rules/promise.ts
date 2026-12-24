@@ -6,7 +6,6 @@ export const promiseRules = (): Ruleset => ({
     'catch-or-return',
     'no-callback-in-promise',
     'no-multiple-resolved',
-    'no-promise-in-callback',
     'no-return-in-finally',
     'no-return-wrap',
   ],

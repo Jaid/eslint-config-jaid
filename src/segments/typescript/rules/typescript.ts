@@ -8,7 +8,6 @@ export const typescriptRules = (): Ruleset => ({
     'no-extra-non-null-assertion',
     'no-duplicate-type-constituents',
     'no-base-to-string',
-    'no-misused-promises',
     'no-non-null-asserted-nullish-coalescing',
     'no-non-null-asserted-optional-chain',
     'no-redundant-type-constituents',
@@ -90,6 +89,11 @@ export const typescriptRules = (): Ruleset => ({
     },
     'no-floating-promises': {
       ignoreVoid: false,
+    },
+    'no-misused-promises': {
+      checksVoidReturn: {
+        arguments: false,
+      },
     },
   },
   error: ['no-dupe-class-members'],
