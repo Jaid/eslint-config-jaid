@@ -19,7 +19,7 @@ jobs:
     - name: test
       run: bun run test
     - name: build
-      run: bun run build:production
+      run: bun run build
     - name: publish
       run: bun publish --cwd dist/eslint-config-jaid/production
       env:

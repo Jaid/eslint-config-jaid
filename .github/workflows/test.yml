@@ -14,11 +14,11 @@ jobs:
     - name: install
       run: bun install --frozen-lockfile
     - name: typecheck
-      run: bun run tsc
+      run: bun run typecheck
     - name: test
       run: bun run test
     - name: build
-      run: bun run build:production
+      run: bun run build
     - name: smokeBuild
       working-directory: dist/eslint-config-jaid/production
       run: |

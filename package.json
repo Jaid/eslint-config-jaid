@@ -33,13 +33,12 @@
   "scripts": {
     "build": "bundil --mode production --no-lax-versions",
     "build:development": "bundil --mode development --no-lax-versions",
-    "build:production": "bun run build",
     "inspect-config": "bunx --bun @eslint/config-inspector --config eslint.config.ts",
     "inspect-static": "bunx --bun @eslint/config-inspector build --config eslint.config.ts --no-files --outDir dist/page",
     "lint": "bunx --bun eslint . --max-warnings 0",
     "print-config": "bunx --bun eslint --print-config src/main.ts",
     "test": "bun test ./test",
-    "tsc": "tsc --noEmit"
+    "typecheck": "bun check"
   },
   "dependencies": {
     "eslint-import-resolver-typescript": "4.4.6",

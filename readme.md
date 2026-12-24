@@ -47,13 +47,13 @@ Use the plugin’s exact rule names. Fully qualified IDs are left unchanged, and
 
 ```sh
 bun install --frozen-lockfile
-bun run tsc
+bun run typecheck
 bun run lint
 bun run test
 bun run build
 ```
 
-`bun run build` (also `bun run build:production`) uses Bundil to write the publishable package to `dist/eslint-config-jaid/production`, including declarations and exact runtime dependency versions. Use `bun run build:development` for a readable, private build.
+`bun run build` uses Bundil to write the publishable package to `dist/eslint-config-jaid/production`, including declarations and exact runtime dependency versions. Use `bun run build:development` for a readable, private build.
 
 `bun run inspect-config` opens the inspector locally. `bun run inspect-static` builds the site in `dist/page`. To generate VS Code’s Error Lens exclusions from the active preset, run `bun scripts/outputErrorLensConfig.ts`.
 
