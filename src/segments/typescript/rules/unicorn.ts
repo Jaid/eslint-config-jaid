@@ -172,6 +172,17 @@ export const unicornRules = (): Ruleset => ({
     'no-unsafe-buffer-conversion',
     'no-using-resource-escape',
     'prefer-url-can-parse',
+    'prefer-split-limit',
+    'prefer-iterator-zip',
+    'prefer-has-check',
+    'prefer-string-match-all',
+    'prefer-temporal',
+    'no-await-in-promise-methods',
+    'no-invalid-well-known-symbol-methods',
+    'prefer-aggregate-error',
+    'no-invalid-url-protocol-comparison',
+    'no-url-in-search-params',
+    'no-object-methods-with-collections',
   ],
   warnCustom: {
     'import-style': {
