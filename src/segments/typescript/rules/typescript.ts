@@ -24,6 +24,7 @@ export const typescriptRules = (): Ruleset => ({
     'no-unsafe-enum-comparison',
     'no-unsafe-enum-assignment',
     'no-unsafe-member-access',
+    'no-unsafe-operand',
     'no-unsafe-return',
     'no-unsafe-unary-minus',
     'prefer-includes',
@@ -56,6 +57,7 @@ export const typescriptRules = (): Ruleset => ({
     'no-unnecessary-type-parameters',
     'no-useless-default-assignment',
     'no-useless-empty-export',
+    'no-unused-destructure-type-properties',
   ],
   warnCustom: {
     'ban-ts-comment': {

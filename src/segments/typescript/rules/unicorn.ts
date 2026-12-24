@@ -183,6 +183,8 @@ export const unicornRules = (): Ruleset => ({
     'no-invalid-url-protocol-comparison',
     'no-url-in-search-params',
     'no-object-methods-with-collections',
+    'prefer-map-get',
+    'prefer-string-coercion',
   ],
   warnCustom: {
     'import-style': {
