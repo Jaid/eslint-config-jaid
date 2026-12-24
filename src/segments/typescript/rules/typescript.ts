@@ -1,7 +1,7 @@
 import type {Ruleset} from '../../../lib/unpackRulesets.ts'
 
 export const typescriptRules = (): Ruleset => ({
-  id: '@typescript-eslint',
+  id: 'typescript',
   warn: [
     'prefer-function-type',
     'no-wrapper-object-types',

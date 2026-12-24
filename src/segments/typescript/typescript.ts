@@ -27,8 +27,7 @@ import {zodRules} from './rules/zod.ts'
 
 const config: EslintConfigItem = {
   plugins: {
-    // `bun lint` crashes on type-aware rules unless this plugin keeps its canonical name.
-    '@typescript-eslint': typescriptPlugin as unknown as ESLint.Plugin,
+    typescript: typescriptPlugin as unknown as ESLint.Plugin,
     stylistic: stylisticPlugin,
     node: nodePlugin,
     promise: promisePlugin,
