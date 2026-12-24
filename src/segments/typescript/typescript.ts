@@ -1,7 +1,6 @@
 import type {EslintConfigItem} from '../../types.ts'
 import type {ESLint} from 'eslint'
 
-import stylisticPlugin from '@stylistic/eslint-plugin'
 import typescriptPlugin from '@typescript-eslint/eslint-plugin'
 import parser from '@typescript-eslint/parser'
 import {createTypeScriptImportResolver} from 'eslint-import-resolver-typescript'
@@ -13,6 +12,7 @@ import regexPlugin from 'eslint-plugin-regexp'
 import unicornPlugin from 'eslint-plugin-unicorn'
 import zodPlugin from 'eslint-plugin-zod'
 
+import stylisticPlugin from '../../lib/stylisticPlugin.ts'
 import {unpackRulesets} from '../../lib/unpackRulesets.ts'
 import {eslintRules} from './rules/eslint.ts'
 import {importRules} from './rules/import.ts'

@@ -81,6 +81,28 @@ export const retries = retry(3)
   expect(result.output).toContain('export const retries = retry()')
   expect(result.messages).toEqual([])
 })
+test('dropping constructor parentheses never joins a statement with the previous line', async () => {
+  const source = `class Counter {
+  reset() {}
+}
+export const state = {ready: false}
+state.ready = true
+new Counter()
+state.ready = false
+new Counter().reset()
+export const counter = new Counter()
+export const chained = new Counter().reset()
+`
+  const result = await lint('model.ts', source, fixer)
+  expect(result.output).toContain(`state.ready = true
+new Counter
+state.ready = false
+new Counter().reset()
+export const counter = new Counter
+export const chained = (new Counter).reset()
+`)
+  expect(result.messages.map(message => [message.line, message.ruleId])).toEqual([[8, 'stylistic/new-parens']])
+})
 test('import fixes add the resolved relative extension and respect package subpaths', async () => {
   const source = "export {initialCount} from './model'\nexport {initialCount as alias} from '#counter/model'\n"
   const result = await lint('Counter.tsx', source, fixer)

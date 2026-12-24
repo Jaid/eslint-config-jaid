@@ -2,10 +2,10 @@ import type {EslintConfigItem} from '../../types.ts'
 import type {ESLint} from 'eslint'
 
 import eslintReactPlugin from '@eslint-react/eslint-plugin'
-import stylisticPlugin from '@stylistic/eslint-plugin'
 import parser from '@typescript-eslint/parser'
 import reactHooksPlugin from 'eslint-plugin-react-hooks'
 
+import stylisticPlugin from '../../lib/stylisticPlugin.ts'
 import {unpackRulesets} from '../../lib/unpackRulesets.ts'
 import {eslintReactRules} from './rules/eslintReact.ts'
 import {reactHooksRules} from './rules/reactHooks.ts'
